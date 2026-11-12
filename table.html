@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Financial Models & Formulas | Aurelia Broker Consulting</title>
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts: Oswald & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Project Styles -->
+  <link href="./style.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-custom">
+    <div class="container">
+      <a class="navbar-brand" href="./index.html">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#00a859"/>
+          <path d="M8 23L18 11L28 23" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 26L17 21L20 24L26 17" stroke="#0d1114" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>AURELIA <span class="text-success">BROKER</span></span>
+      </a>
+      <!-- Quick CTA visible specifically on Tablet ('md') viewports -->
+      <a href="./form.html" class="btn btn-bc-green btn-sm d-none d-md-inline-flex d-lg-none ms-auto me-2">
+        <i class="bi bi-calendar2-plus me-1"></i>Book Audit
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          
+          <li class="nav-item">
+            <a class="nav-link "  href="./index.html">
+              <i class="bi bi-house-door me-1"></i>Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link "  href="./about.html">
+              <i class="bi bi-people me-1"></i>About Us
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="./table.html">
+              <i class="bi bi-calculator me-1"></i>Financial Models
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link "  href="./datatable.html">
+              <i class="bi bi-table me-1"></i>Market Screener
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link "  href="./form.html">
+              <i class="bi bi-clipboard2-check me-1"></i>Consultation
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link "  href="./articles.html">
+              <i class="bi bi-journal-richtext me-1"></i>Client Stories
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link "  href="./detail.html">
+              <i class="bi bi-file-earmark-bar-graph me-1"></i>Case Study
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Page Header + Breadcrumb -->
+  <section class="page-header-banner">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="./index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Financial Models</li>
+        </ol>
+      </nav>
+      <h1 class="display-5 fw-bold mb-1">Quantitative Financial Models &amp; Fee Matrix</h1>
+      <p class="lead text-light mb-0">Core actuarial equations powering our brokerage, mortgage structuring, and wealth advisory services.</p>
+    </div>
+  </section>
+
+  <section class="py-5" id="pillars">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h3 fw-bold mb-0"><i class="bi bi-grid-3x3-gap text-success me-2"></i>Core Advisory Pillars &amp; Mathematical Formulas</h2>
+        <button class="btn btn-outline-success btn-sm" data-bs-toggle="modal" data-bs-target="#fisherModal">
+          <i class="bi bi-info-circle me-1"></i>Fisher Real-Yield Proof
+        </button>
+      </div>
+
+      <!-- Structured Responsive Table -->
+      <div class="table-responsive shadow-sm rounded border mb-5">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-dark">
+            <tr>
+              <th>Advisory Pillar</th>
+              <th>Client Objective</th>
+              <th>Mathematical Model</th>
+              <th>Core Equation</th>
+              <th>Typical Horizon</th>
+              <th>Broker Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-house-door text-success me-2"></i>Housing &amp; Mortgages</td>
+              <td>Home purchase or rate refinancing</td>
+              <td>French Constant Annuity Amortization</td>
+              <td><code>PMT = P &middot; [r(1+r)<sup>n</sup>] / [(1+r)<sup>n</sup> &minus; 1]</code></td>
+              <td>15 – 30 Years</td>
+              <td><span class="badge bg-success">0.00% (Bank-Paid)</span></td>
+            </tr>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-graph-up-arrow text-primary me-2"></i>Wealth Accumulation</td>
+              <td>Long-term capital growth via ETFs</td>
+              <td>Compound Interest + Ordinary Annuity</td>
+              <td><code>FV = C<sub>0</sub>(1+r)<sup>n</sup> + PMT[((1+r)<sup>n</sup> &minus; 1)/r]</code></td>
+              <td>7 – 25 Years</td>
+              <td><span class="badge bg-dark">0.45% p.a. AUM</span></td>
+            </tr>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-piggy-bank text-warning me-2"></i>Retirement Income</td>
+              <td>Guaranteed monthly pension drawdown</td>
+              <td>Present Value of Finite Annuity</td>
+              <td><code>PV = PMT &middot; [1 &minus; (1+r)<sup>&minus;n</sup>] / r</code></td>
+              <td>20 – 30 Years</td>
+              <td><span class="badge bg-dark">0.35% p.a. AUM</span></td>
+            </tr>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-buildings text-info me-2"></i>Buy-to-Let Real Estate</td>
+              <td>Rental apartment yield evaluation</td>
+              <td>Net Present Value (NPV) &amp; IRR</td>
+              <td><code>NPV = &minus;I<sub>0</sub> + &Sigma; CF<sub>t</sub> / (1 + k)<sup>t</sup></code></td>
+              <td>10 – 15 Years</td>
+              <td><span class="badge bg-secondary">Fixed Audit $290</span></td>
+            </tr>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-safe2 text-danger me-2"></i>Fixed Income &amp; Bonds</td>
+              <td>Capital preservation &amp; coupon yield</td>
+              <td>Bond Pricing &amp; Macaulay Duration</td>
+              <td><code>P<sub>B</sub> = &Sigma; [C / (1+y)<sup>t</sup>] + F / (1+y)<sup>n</sup></code></td>
+              <td>1 – 10 Years</td>
+              <td><span class="badge bg-dark">0.25% Execution</span></td>
+            </tr>
+            <tr>
+              <td class="fw-bold"><i class="bi bi-percent text-success me-2"></i>Inflation Adjustment</td>
+              <td>Purchasing power preservation</td>
+              <td>Exact Fisher Real Interest Equation</td>
+              <td><code>r<sub>real</sub> = [(1 + i<sub>nom</sub>) / (1 + &pi;)] &minus; 1</code></td>
+              <td>All Horizons</td>
+              <td><span class="badge bg-success">Included Free</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Navs & Tabs (3 Tabs comparing Amortization Systems) -->
+      <h3 class="h4 fw-bold mb-3"><i class="bi bi-diagram-3 text-success me-2"></i>Loan Amortization Systems Comparison</h3>
+      <ul class="nav nav-pills mb-3" id="amortTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="french-tab" data-bs-toggle="pill" data-bs-target="#french-pane" type="button" role="tab">French System (Constant Payment)</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="german-tab" data-bs-toggle="pill" data-bs-target="#german-pane" type="button" role="tab">German System (Constant Principal)</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="american-tab" data-bs-toggle="pill" data-bs-target="#american-pane" type="button" role="tab">American System (Bullet Maturity)</button>
+        </li>
+      </ul>
+      <div class="tab-content p-4 border rounded bg-light" id="amortTabContent">
+        <div class="tab-pane fade show active" id="french-pane" role="tabpanel">
+          <h5 class="fw-bold text-success">French System — Most Popular for Residential Mortgages</h5>
+          <p class="mb-2">Every monthly installment has the exact same total dollar amount. Early payments consist mostly of interest, while later payments amortize principal rapidly.</p>
+          <span class="badge bg-dark">Best For:</span> <span class="small">Predictable household monthly budgeting.</span>
+        </div>
+        <div class="tab-pane fade" id="german-pane" role="tabpanel">
+          <h5 class="fw-bold text-primary">German System — Lower Total Cumulative Interest</h5>
+          <p class="mb-2">The principal repaid each month is constant (<code>A = P / n</code>), meaning total monthly payments start higher and steadily decrease as interest accrues on a smaller balance.</p>
+          <span class="badge bg-dark">Best For:</span> <span class="small">High-income borrowers seeking lower lifetime interest cost.</span>
+        </div>
+        <div class="tab-pane fade" id="american-pane" role="tabpanel">
+          <h5 class="fw-bold text-warning text-dark">American System — Interest-Only Periodic Coupons</h5>
+          <p class="mb-2">The borrower pays only interest during the term and repays 100% of the principal in a single balloon payment at maturity (standard for government and corporate bonds).</p>
+          <span class="badge bg-dark">Best For:</span> <span class="small">Corporate bond issuers and short-term bridge financing.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal: Fisher Real Yield Proof -->
+<div class="modal fade" id="fisherModal" tabindex="-1" aria-labelledby="fisherModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title" id="fisherModalLabel"><i class="bi bi-calculator text-success me-2"></i>Fisher Equation Worked Example</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p class="small text-muted">Suppose a term deposit offers a nominal annual rate of <strong>i = 5.0%</strong> while annual consumer inflation is <strong>&pi; = 3.2%</strong>:</p>
+        <div class="formula-box mb-3">
+          r<sub>real</sub> = (1.05 / 1.032) &minus; 1 = +1.744%
+        </div>
+        <p class="small mb-0">Our advisors always optimize for <strong>positive real after-tax yield</strong> rather than headline nominal rates.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="mt-5 pt-5 pb-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h5 class="text-white text-uppercase mb-3">Aurelia Broker Consulting</h5>
+        <p class="small">
+          Independent financial engineering and real estate brokerage. Inspired by modern European multi-bank advisory standards, combining actuarial precision with transparent wealth planning.
+        </p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="./form.html" class="btn btn-outline-success btn-sm"><i class="bi bi-chat-dots me-1"></i>Free Consultation</a>
+          <a href="./datatable.html" class="btn btn-outline-light btn-sm"><i class="bi bi-search me-1"></i>Compare 55+ Products</a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="text-white text-uppercase mb-3">Navigation</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./table.html">Financial Models</a></li>
+          <li><a href="./datatable.html">Market Screener</a></li>
+          <li><a href="./form.html">Consultation Form</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6 class="text-white text-uppercase mb-3">Insights & Research</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="./articles.html">Client Success Stories</a></li>
+          <li><a href="./detail.html">Mortgage vs. ETF Case Study</a></li>
+          <li><a href="./table.html#pillars">Annuity & NPV Formulas</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6 class="text-white text-uppercase mb-3">Advisory Desk</h6>
+        <p class="small mb-1"><i class="bi bi-geo-alt text-success me-2"></i>Financial District Tower, Suite 402</p>
+        <p class="small mb-1"><i class="bi bi-envelope text-success me-2"></i>advisory@aureliabroker.com</p>
+        <p class="small mb-0"><i class="bi bi-clock text-success me-2"></i>Mon – Fri: 08:30 – 18:00</p>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small">
+      <p class="mb-2 mb-sm-0">&copy; 2026 Aurelia Broker Consulting. Semester Web Development Project.</p>
+      <span class="badge bg-success bg-opacity-25 text-success border border-success">Finance &bull; Real Estate &bull; Quantitative Math</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap 5.3 Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+/* Aurelia Broker Consulting - Custom Stylesheet */
+:root {
+  --bc-dark: #14191d;
+  --bc-darker: #0d1114;
+  --bc-green: #00a859;
+  --bc-green-hover: #008a49;
+  --bc-light-bg: #f4f7f6;
+  --bc-card-border: #e2e8e6;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #212529;
+  background-color: #ffffff;
+  padding-top: 72px;
+}
+
+h1, h2, h3, h4, .navbar-brand, .display-font {
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 0.4px;
+}
+
+/* Navbar */
+.navbar-custom {
+  background-color: var(--bc-darker) !important;
+  border-bottom: 2px solid var(--bc-green);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.nav-link {
+  font-weight: 500;
+  font-size: 0.94rem;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #20df82 !important;
+}
+
+/* Brand Buttons */
+.btn-bc-green {
+  background-color: var(--bc-green);
+  border-color: var(--bc-green);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-bc-green:hover {
+  background-color: var(--bc-green-hover);
+  border-color: var(--bc-green-hover);
+  color: #ffffff;
+}
+
+/* Hero Carousel */
+.hero-carousel .carousel-item {
+  height: 520px;
+  background-color: var(--bc-dark);
+}
+
+.hero-carousel .carousel-item img {
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.68);
+}
+
+.hero-carousel .carousel-caption {
+  bottom: 18%;
+  text-align: left;
+  max-width: 720px;
+  left: 10%;
+  right: 10%;
+}
+
+@media (max-width: 767.98px) {
+  .hero-carousel .carousel-item {
+    height: 430px;
+  }
+  .hero-carousel .carousel-caption {
+    bottom: 10%;
+    left: 6%;
+    right: 6%;
+  }
+  .hero-carousel .carousel-caption h1 {
+    font-size: 1.85rem;
+  }
+}
+
+/* Tablet Viewport Optimization (768px - 991.98px / Bootstrap 'md') */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .hero-carousel .carousel-item {
+    height: 470px;
+  }
+  .hero-carousel .carousel-caption {
+    bottom: 14%;
+    left: 8%;
+    right: 8%;
+    max-width: 620px;
+  }
+  .hero-carousel .carousel-caption h1 {
+    font-size: 2.35rem;
+  }
+  .case-card img {
+    height: 175px;
+  }
+}
+
+/* Metric Strip */
+.metric-card {
+  border: 1px solid var(--bc-card-border);
+  border-top: 4px solid var(--bc-green);
+  border-radius: 0.75rem;
+  background: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Formula Box */
+.formula-box {
+  background-color: #14191d;
+  color: #20df82;
+  font-family: 'Courier New', Courier, monospace;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  border-left: 4px solid var(--bc-green);
+  font-size: 1.05rem;
+  overflow-x: auto;
+}
+
+/* Nav Tabs Custom */
+.nav-tabs .nav-link {
+  color: #495057;
+  font-weight: 600;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--bc-green) !important;
+  border-color: #dee2e6 #dee2e6 #ffffff;
+  border-top: 3px solid var(--bc-green);
+}
+
+/* Cards & Case Studies */
+.case-card, .partner-card {
+  border: 1px solid var(--bc-card-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+  background: #ffffff;
+}
+
+.case-card:hover, .partner-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.09);
+}
+
+.case-card img {
+  height: 190px;
+  object-fit: cover;
+}
+
+.partner-card img {
+  height: 230px;
+  object-fit: cover;
+  border-bottom: 3px solid var(--bc-green);
+}
+
+/* Storytelling Timeline */
+.timeline-step {
+  border-left: 3px solid var(--bc-green);
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+.timeline-step::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--bc-green);
+  border: 2px solid #ffffff;
+  position: absolute;
+  left: -8px;
+  top: 4px;
+}
+
+/* Breadcrumb Banner */
+.page-header-banner {
+  background: linear-gradient(135deg, #14191d 0%, #1e2c27 100%);
+  color: #ffffff;
+  padding: 2.5rem 0;
+  border-bottom: 3px solid var(--bc-green);
+}
+
+.breadcrumb-item a {
+  color: #20df82;
+  text-decoration: none;
+}
+
+.breadcrumb-item.active {
+  color: #ced4da;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  color: #6c757d;
+}
+
+/* Footer */
+footer {
+  background-color: var(--bc-darker);
+  color: #adb5bd;
+  border-top: 3px solid var(--bc-green);
+}
+
+footer a {
+  color: #dee2e6;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #20df82;
+}

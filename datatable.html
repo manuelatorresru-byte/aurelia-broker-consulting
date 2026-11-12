@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Screener (55+ Instruments) | Aurelia Broker Consulting</title>
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts: Oswald & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.datatables.net/2.0.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+  <!-- Custom Project Styles -->
+  <link href="./style.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-custom">
+    <div class="container">
+      <a class="navbar-brand" href="./index.html">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#00a859"/>
+          <path d="M8 23L18 11L28 23" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 26L17 21L20 24L26 17" stroke="#0d1114" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>AURELIA <span class="text-success">BROKER</span></span>
+      </a>
+      <!-- Quick CTA visible specifically on Tablet ('md') viewports -->
+      <a href="./form.html" class="btn btn-bc-green btn-sm d-none d-md-inline-flex d-lg-none ms-auto me-2">
+        <i class="bi bi-calendar2-plus me-1"></i>Book Audit
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          
+          <li class="nav-item">
+            <a class="nav-link "  href="./index.html">
+              <i class="bi bi-house-door me-1"></i>Home
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link "  href="./about.html">
+              <i class="bi bi-people me-1"></i>About Us
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link "  href="./table.html">
+              <i class="bi bi-calculator me-1"></i>Financial Models
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="./datatable.html">
+              <i class="bi bi-table me-1"></i>Market Screener
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link "  href="./form.html">
+              <i class="bi bi-clipboard2-check me-1"></i>Consultation
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link "  href="./articles.html">
+              <i class="bi bi-journal-richtext me-1"></i>Client Stories
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link "  href="./detail.html">
+              <i class="bi bi-file-earmark-bar-graph me-1"></i>Case Study
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Page Header + Breadcrumb -->
+  <section class="page-header-banner">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="./index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Market Screener</li>
+        </ol>
+      </nav>
+      <h1 class="display-5 fw-bold mb-1">Multi-Bank &amp; Asset Market Screener</h1>
+      <p class="lead text-light mb-0">Search, sort, and benchmark 55 live financial instruments across mortgages, ETFs, sovereign bonds, and real estate funds.</p>
+    </div>
+  </section>
+
+  <section class="py-5">
+    <div class="container">
+      <div class="alert alert-success d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4" role="alert">
+        <div>
+          <i class="bi bi-database-check me-2"></i>
+          <strong>55 Audited Market Instruments Loaded:</strong> Use the search box or column headers to sort by Effective APR / Yield, Risk Tier, or Horizon.
+        </div>
+        <a href="./form.html" class="btn btn-bc-green btn-sm">Request Custom Portfolio</a>
+      </div>
+
+      <div class="card shadow-sm border">
+        <div class="card-body">
+          <div class="table-responsive">
+            <table id="marketScreenerTable" class="table table-striped table-hover align-middle" style="width:100%">
+              <thead class="table-dark">
+                <tr>
+                  <th>Ticker</th>
+                  <th>Institution</th>
+                  <th>Product Name</th>
+                  <th>Category</th>
+                  <th>Nominal (TIN)</th>
+                  <th>Effective (APR/IRR)</th>
+                  <th>Horizon</th>
+                  <th>Risk Profile</th>
+                  <th>Math Audit</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1001</td>
+              <td class="fw-bold">Komercni Banka</td>
+              <td>MSCI World All-Cap ETF</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>8.24%</td>
+              <td class="fw-bold text-success">8.16%</td>
+              <td>14 yrs</td>
+              <td>Medium-High</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1001"
+                  data-inst="Komercni Banka"
+                  data-prod="MSCI World All-Cap ETF"
+                  data-cat="Index ETF"
+                  data-tin="8.24"
+                  data-apr="8.16"
+                  data-term="14"
+                  data-risk="Medium-High">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1002</td>
+              <td class="fw-bold">Air Bank</td>
+              <td>AAA Corporate Senior Bond</td>
+              <td><span class="badge bg-info text-dark">Bond</span></td>
+              <td>5.17%</td>
+              <td class="fw-bold text-success">5.07%</td>
+              <td>4 yrs</td>
+              <td>Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1002"
+                  data-inst="Air Bank"
+                  data-prod="AAA Corporate Senior Bond"
+                  data-cat="Bond"
+                  data-tin="5.17"
+                  data-apr="5.07"
+                  data-term="4"
+                  data-risk="Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1003</td>
+              <td class="fw-bold">iShares BlackRock</td>
+              <td>Notice Savings Account 3M</td>
+              <td><span class="badge bg-secondary">Savings</span></td>
+              <td>3.85%</td>
+              <td class="fw-bold text-success">3.85%</td>
+              <td>2 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1003"
+                  data-inst="iShares BlackRock"
+                  data-prod="Notice Savings Account 3M"
+                  data-cat="Savings"
+                  data-tin="3.85"
+                  data-apr="3.85"
+                  data-term="2"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1004</td>
+              <td class="fw-bold">J&T Banka</td>
+              <td>S&P 500 Core UCITS ETF</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>8.98%</td>
+              <td class="fw-bold text-success">8.91%</td>
+              <td>17 yrs</td>
+              <td>Medium-High</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1004"
+                  data-inst="J&T Banka"
+                  data-prod="S&P 500 Core UCITS ETF"
+                  data-cat="Index ETF"
+                  data-tin="8.98"
+                  data-apr="8.91"
+                  data-term="17"
+                  data-risk="Medium-High">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1005</td>
+              <td class="fw-bold">Ceska Sporitelna</td>
+              <td>Inflation-Linked Gov Bond</td>
+              <td><span class="badge bg-info text-dark">Bond</span></td>
+              <td>4.61%</td>
+              <td class="fw-bold text-success">4.61%</td>
+              <td>4 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1005"
+                  data-inst="Ceska Sporitelna"
+                  data-prod="Inflation-Linked Gov Bond"
+                  data-cat="Bond"
+                  data-tin="4.61"
+                  data-apr="4.61"
+                  data-term="4"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1006</td>
+              <td class="fw-bold">Komercni Banka</td>
+              <td>High-Yield Term Deposit 12M</td>
+              <td><span class="badge bg-secondary">Savings</span></td>
+              <td>4.54%</td>
+              <td class="fw-bold text-success">4.54%</td>
+              <td>1 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1006"
+                  data-inst="Komercni Banka"
+                  data-prod="High-Yield Term Deposit 12M"
+                  data-cat="Savings"
+                  data-tin="4.54"
+                  data-apr="4.54"
+                  data-term="1"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1007</td>
+              <td class="fw-bold">Air Bank</td>
+              <td>Investment Property Loan</td>
+              <td><span class="badge bg-primary">Mortgage</span></td>
+              <td>4.41%</td>
+              <td class="fw-bold text-success">4.68%</td>
+              <td>20 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1007"
+                  data-inst="Air Bank"
+                  data-prod="Investment Property Loan"
+                  data-cat="Mortgage"
+                  data-tin="4.41"
+                  data-apr="4.68"
+                  data-term="20"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1008</td>
+              <td class="fw-bold">iShares BlackRock</td>
+              <td>Sovereign Treasury Bond 5Y</td>
+              <td><span class="badge bg-info text-dark">Bond</span></td>
+              <td>3.94%</td>
+              <td class="fw-bold text-success">3.94%</td>
+              <td>6 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1008"
+                  data-inst="iShares BlackRock"
+                  data-prod="Sovereign Treasury Bond 5Y"
+                  data-cat="Bond"
+                  data-tin="3.94"
+                  data-apr="3.94"
+                  data-term="6"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1009</td>
+              <td class="fw-bold">J&T Banka</td>
+              <td>Logistics & Industrial REIT</td>
+              <td><span class="badge bg-warning text-dark">Real Estate</span></td>
+              <td>7.07%</td>
+              <td class="fw-bold text-success">6.72%</td>
+              <td>12 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1009"
+                  data-inst="J&T Banka"
+                  data-prod="Logistics & Industrial REIT"
+                  data-cat="Real Estate"
+                  data-tin="7.07"
+                  data-apr="6.72"
+                  data-term="12"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1010</td>
+              <td class="fw-bold">Ceska Sporitelna</td>
+              <td>Green Eco-Home Mortgage</td>
+              <td><span class="badge bg-primary">Mortgage</span></td>
+              <td>3.79%</td>
+              <td class="fw-bold text-success">3.98%</td>
+              <td>23 yrs</td>
+              <td>Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1010"
+                  data-inst="Ceska Sporitelna"
+                  data-prod="Green Eco-Home Mortgage"
+                  data-cat="Mortgage"
+                  data-tin="3.79"
+                  data-apr="3.98"
+                  data-term="23"
+                  data-risk="Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1011</td>
+              <td class="fw-bold">Komercni Banka</td>
+              <td>Euro Stoxx 50 Index Fund</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>7.28%</td>
+              <td class="fw-bold text-success">7.13%</td>
+              <td>9 yrs</td>
+              <td>Medium-High</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1011"
+                  data-inst="Komercni Banka"
+                  data-prod="Euro Stoxx 50 Index Fund"
+                  data-cat="Index ETF"
+                  data-tin="7.28"
+                  data-apr="7.13"
+                  data-term="9"
+                  data-risk="Medium-High">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1012</td>
+              <td class="fw-bold">Air Bank</td>
+              <td>Residential Rental Fund</td>
+              <td><span class="badge bg-warning text-dark">Real Estate</span></td>
+              <td>6.26%</td>
+              <td class="fw-bold text-success">6.01%</td>
+              <td>7 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1012"
+                  data-inst="Air Bank"
+                  data-prod="Residential Rental Fund"
+                  data-cat="Real Estate"
+                  data-tin="6.26"
+                  data-apr="6.01"
+                  data-term="7"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1013</td>
+              <td class="fw-bold">iShares BlackRock</td>
+              <td>Fixed Mortgage 5Y</td>
+              <td><span class="badge bg-primary">Mortgage</span></td>
+              <td>4.23%</td>
+              <td class="fw-bold text-success">4.45%</td>
+              <td>31 yrs</td>
+              <td>Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1013"
+                  data-inst="iShares BlackRock"
+                  data-prod="Fixed Mortgage 5Y"
+                  data-cat="Mortgage"
+                  data-tin="4.23"
+                  data-apr="4.45"
+                  data-term="31"
+                  data-risk="Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1014</td>
+              <td class="fw-bold">J&T Banka</td>
+              <td>FTSE All-World High Div</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>7.36%</td>
+              <td class="fw-bold text-success">7.24%</td>
+              <td>12 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1014"
+                  data-inst="J&T Banka"
+                  data-prod="FTSE All-World High Div"
+                  data-cat="Index ETF"
+                  data-tin="7.36"
+                  data-apr="7.24"
+                  data-term="12"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1015</td>
+              <td class="fw-bold">Ceska Sporitelna</td>
+              <td>Commercial Real Estate REIT</td>
+              <td><span class="badge bg-warning text-dark">Real Estate</span></td>
+              <td>6.64%</td>
+              <td class="fw-bold text-success">6.29%</td>
+              <td>6 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1015"
+                  data-inst="Ceska Sporitelna"
+                  data-prod="Commercial Real Estate REIT"
+                  data-cat="Real Estate"
+                  data-tin="6.64"
+                  data-apr="6.29"
+                  data-term="6"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1016</td>
+              <td class="fw-bold">Komercni Banka</td>
+              <td>Fixed Mortgage 3Y</td>
+              <td><span class="badge bg-primary">Mortgage</span></td>
+              <td>4.11%</td>
+              <td class="fw-bold text-success">4.34%</td>
+              <td>24 yrs</td>
+              <td>Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1016"
+                  data-inst="Komercni Banka"
+                  data-prod="Fixed Mortgage 3Y"
+                  data-cat="Mortgage"
+                  data-tin="4.11"
+                  data-apr="4.34"
+                  data-term="24"
+                  data-risk="Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1017</td>
+              <td class="fw-bold">Air Bank</td>
+              <td>MSCI World All-Cap ETF</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>8.40%</td>
+              <td class="fw-bold text-success">8.32%</td>
+              <td>15 yrs</td>
+              <td>Medium-High</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1017"
+                  data-inst="Air Bank"
+                  data-prod="MSCI World All-Cap ETF"
+                  data-cat="Index ETF"
+                  data-tin="8.40"
+                  data-apr="8.32"
+                  data-term="15"
+                  data-risk="Medium-High">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1018</td>
+              <td class="fw-bold">iShares BlackRock</td>
+              <td>AAA Corporate Senior Bond</td>
+              <td><span class="badge bg-info text-dark">Bond</span></td>
+              <td>5.33%</td>
+              <td class="fw-bold text-success">5.23%</td>
+              <td>5 yrs</td>
+              <td>Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1018"
+                  data-inst="iShares BlackRock"
+                  data-prod="AAA Corporate Senior Bond"
+                  data-cat="Bond"
+                  data-tin="5.33"
+                  data-apr="5.23"
+                  data-term="5"
+                  data-risk="Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1019</td>
+              <td class="fw-bold">J&T Banka</td>
+              <td>Notice Savings Account 3M</td>
+              <td><span class="badge bg-secondary">Savings</span></td>
+              <td>4.01%</td>
+              <td class="fw-bold text-success">4.01%</td>
+              <td>3 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1019"
+                  data-inst="J&T Banka"
+                  data-prod="Notice Savings Account 3M"
+                  data-cat="Savings"
+                  data-tin="4.01"
+                  data-apr="4.01"
+                  data-term="3"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1020</td>
+              <td class="fw-bold">Ceska Sporitelna</td>
+              <td>S&P 500 Core UCITS ETF</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>9.14%</td>
+              <td class="fw-bold text-success">9.07%</td>
+              <td>13 yrs</td>
+              <td>Medium-High</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1020"
+                  data-inst="Ceska Sporitelna"
+                  data-prod="S&P 500 Core UCITS ETF"
+                  data-cat="Index ETF"
+                  data-tin="9.14"
+                  data-apr="9.07"
+                  data-term="13"
+                  data-risk="Medium-High">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1021</td>
+              <td class="fw-bold">Komercni Banka</td>
+              <td>Inflation-Linked Gov Bond</td>
+              <td><span class="badge bg-info text-dark">Bond</span></td>
+              <td>4.21%</td>
+              <td class="fw-bold text-success">4.21%</td>
+              <td>5 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1021"
+                  data-inst="Komercni Banka"
+                  data-prod="Inflation-Linked Gov Bond"
+                  data-cat="Bond"
+                  data-tin="4.21"
+                  data-apr="4.21"
+                  data-term="5"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1022</td>
+              <td class="fw-bold">Air Bank</td>
+              <td>High-Yield Term Deposit 12M</td>
+              <td><span class="badge bg-secondary">Savings</span></td>
+              <td>4.14%</td>
+              <td class="fw-bold text-success">4.14%</td>
+              <td>1 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1022"
+                  data-inst="Air Bank"
+                  data-prod="High-Yield Term Deposit 12M"
+                  data-cat="Savings"
+                  data-tin="4.14"
+                  data-apr="4.14"
+                  data-term="1"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1023</td>
+              <td class="fw-bold">iShares BlackRock</td>
+              <td>Investment Property Loan</td>
+              <td><span class="badge bg-primary">Mortgage</span></td>
+              <td>4.57%</td>
+              <td class="fw-bold text-success">4.84%</td>
+              <td>21 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1023"
+                  data-inst="iShares BlackRock"
+                  data-prod="Investment Property Loan"
+                  data-cat="Mortgage"
+                  data-tin="4.57"
+                  data-apr="4.84"
+                  data-term="21"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1024</td>
+              <td class="fw-bold">J&T Banka</td>
+              <td>Sovereign Treasury Bond 5Y</td>
+              <td><span class="badge bg-info text-dark">Bond</span></td>
+              <td>4.10%</td>
+              <td class="fw-bold text-success">4.10%</td>
+              <td>7 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1024"
+                  data-inst="J&T Banka"
+                  data-prod="Sovereign Treasury Bond 5Y"
+                  data-cat="Bond"
+                  data-tin="4.10"
+                  data-apr="4.10"
+                  data-term="7"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1025</td>
+              <td class="fw-bold">Ceska Sporitelna</td>
+              <td>Logistics & Industrial REIT</td>
+              <td><span class="badge bg-warning text-dark">Real Estate</span></td>
+              <td>7.23%</td>
+              <td class="fw-bold text-success">6.88%</td>
+              <td>8 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1025"
+                  data-inst="Ceska Sporitelna"
+                  data-prod="Logistics & Industrial REIT"
+                  data-cat="Real Estate"
+                  data-tin="7.23"
+                  data-apr="6.88"
+                  data-term="8"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1026</td>
+              <td class="fw-bold">Komercni Banka</td>
+              <td>Green Eco-Home Mortgage</td>
+              <td><span class="badge bg-primary">Mortgage</span></td>
+              <td>3.95%</td>
+              <td class="fw-bold text-success">4.14%</td>
+              <td>24 yrs</td>
+              <td>Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1026"
+                  data-inst="Komercni Banka"
+                  data-prod="Green Eco-Home Mortgage"
+                  data-cat="Mortgage"
+                  data-tin="3.95"
+                  data-apr="4.14"
+                  data-term="24"
+                  data-risk="Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1027</td>
+              <td class="fw-bold">Air Bank</td>
+              <td>Euro Stoxx 50 Index Fund</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>7.44%</td>
+              <td class="fw-bold text-success">7.29%</td>
+              <td>10 yrs</td>
+              <td>Medium-High</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1027"
+                  data-inst="Air Bank"
+                  data-prod="Euro Stoxx 50 Index Fund"
+                  data-cat="Index ETF"
+                  data-tin="7.44"
+                  data-apr="7.29"
+                  data-term="10"
+                  data-risk="Medium-High">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1028</td>
+              <td class="fw-bold">iShares BlackRock</td>
+              <td>Residential Rental Fund</td>
+              <td><span class="badge bg-warning text-dark">Real Estate</span></td>
+              <td>5.86%</td>
+              <td class="fw-bold text-success">5.61%</td>
+              <td>8 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1028"
+                  data-inst="iShares BlackRock"
+                  data-prod="Residential Rental Fund"
+                  data-cat="Real Estate"
+                  data-tin="5.86"
+                  data-apr="5.61"
+                  data-term="8"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1029</td>
+              <td class="fw-bold">J&T Banka</td>
+              <td>Fixed Mortgage 5Y</td>
+              <td><span class="badge bg-primary">Mortgage</span></td>
+              <td>3.83%</td>
+              <td class="fw-bold text-success">4.05%</td>
+              <td>32 yrs</td>
+              <td>Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1029"
+                  data-inst="J&T Banka"
+                  data-prod="Fixed Mortgage 5Y"
+                  data-cat="Mortgage"
+                  data-tin="3.83"
+                  data-apr="4.05"
+                  data-term="32"
+                  data-risk="Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1030</td>
+              <td class="fw-bold">Ceska Sporitelna</td>
+              <td>FTSE All-World High Div</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>7.52%</td>
+              <td class="fw-bold text-success">7.40%</td>
+              <td>8 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1030"
+                  data-inst="Ceska Sporitelna"
+                  data-prod="FTSE All-World High Div"
+                  data-cat="Index ETF"
+                  data-tin="7.52"
+                  data-apr="7.40"
+                  data-term="8"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1031</td>
+              <td class="fw-bold">Komercni Banka</td>
+              <td>Commercial Real Estate REIT</td>
+              <td><span class="badge bg-warning text-dark">Real Estate</span></td>
+              <td>6.80%</td>
+              <td class="fw-bold text-success">6.45%</td>
+              <td>7 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1031"
+                  data-inst="Komercni Banka"
+                  data-prod="Commercial Real Estate REIT"
+                  data-cat="Real Estate"
+                  data-tin="6.80"
+                  data-apr="6.45"
+                  data-term="7"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1032</td>
+              <td class="fw-bold">Air Bank</td>
+              <td>Fixed Mortgage 3Y</td>
+              <td><span class="badge bg-primary">Mortgage</span></td>
+              <td>4.27%</td>
+              <td class="fw-bold text-success">4.50%</td>
+              <td>25 yrs</td>
+              <td>Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1032"
+                  data-inst="Air Bank"
+                  data-prod="Fixed Mortgage 3Y"
+                  data-cat="Mortgage"
+                  data-tin="4.27"
+                  data-apr="4.50"
+                  data-term="25"
+                  data-risk="Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1033</td>
+              <td class="fw-bold">iShares BlackRock</td>
+              <td>MSCI World All-Cap ETF</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>8.56%</td>
+              <td class="fw-bold text-success">8.48%</td>
+              <td>16 yrs</td>
+              <td>Medium-High</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1033"
+                  data-inst="iShares BlackRock"
+                  data-prod="MSCI World All-Cap ETF"
+                  data-cat="Index ETF"
+                  data-tin="8.56"
+                  data-apr="8.48"
+                  data-term="16"
+                  data-risk="Medium-High">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1034</td>
+              <td class="fw-bold">J&T Banka</td>
+              <td>AAA Corporate Senior Bond</td>
+              <td><span class="badge bg-info text-dark">Bond</span></td>
+              <td>5.49%</td>
+              <td class="fw-bold text-success">5.39%</td>
+              <td>6 yrs</td>
+              <td>Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1034"
+                  data-inst="J&T Banka"
+                  data-prod="AAA Corporate Senior Bond"
+                  data-cat="Bond"
+                  data-tin="5.49"
+                  data-apr="5.39"
+                  data-term="6"
+                  data-risk="Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1035</td>
+              <td class="fw-bold">Ceska Sporitelna</td>
+              <td>Notice Savings Account 3M</td>
+              <td><span class="badge bg-secondary">Savings</span></td>
+              <td>3.61%</td>
+              <td class="fw-bold text-success">3.61%</td>
+              <td>1 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1035"
+                  data-inst="Ceska Sporitelna"
+                  data-prod="Notice Savings Account 3M"
+                  data-cat="Savings"
+                  data-tin="3.61"
+                  data-apr="3.61"
+                  data-term="1"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1036</td>
+              <td class="fw-bold">Komercni Banka</td>
+              <td>S&P 500 Core UCITS ETF</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>8.74%</td>
+              <td class="fw-bold text-success">8.67%</td>
+              <td>14 yrs</td>
+              <td>Medium-High</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1036"
+                  data-inst="Komercni Banka"
+                  data-prod="S&P 500 Core UCITS ETF"
+                  data-cat="Index ETF"
+                  data-tin="8.74"
+                  data-apr="8.67"
+                  data-term="14"
+                  data-risk="Medium-High">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1037</td>
+              <td class="fw-bold">Air Bank</td>
+              <td>Inflation-Linked Gov Bond</td>
+              <td><span class="badge bg-info text-dark">Bond</span></td>
+              <td>4.37%</td>
+              <td class="fw-bold text-success">4.37%</td>
+              <td>6 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1037"
+                  data-inst="Air Bank"
+                  data-prod="Inflation-Linked Gov Bond"
+                  data-cat="Bond"
+                  data-tin="4.37"
+                  data-apr="4.37"
+                  data-term="6"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1038</td>
+              <td class="fw-bold">iShares BlackRock</td>
+              <td>High-Yield Term Deposit 12M</td>
+              <td><span class="badge bg-secondary">Savings</span></td>
+              <td>4.30%</td>
+              <td class="fw-bold text-success">4.30%</td>
+              <td>2 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1038"
+                  data-inst="iShares BlackRock"
+                  data-prod="High-Yield Term Deposit 12M"
+                  data-cat="Savings"
+                  data-tin="4.30"
+                  data-apr="4.30"
+                  data-term="2"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1039</td>
+              <td class="fw-bold">J&T Banka</td>
+              <td>Investment Property Loan</td>
+              <td><span class="badge bg-primary">Mortgage</span></td>
+              <td>4.73%</td>
+              <td class="fw-bold text-success">5.00%</td>
+              <td>22 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1039"
+                  data-inst="J&T Banka"
+                  data-prod="Investment Property Loan"
+                  data-cat="Mortgage"
+                  data-tin="4.73"
+                  data-apr="5.00"
+                  data-term="22"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1040</td>
+              <td class="fw-bold">Ceska Sporitelna</td>
+              <td>Sovereign Treasury Bond 5Y</td>
+              <td><span class="badge bg-info text-dark">Bond</span></td>
+              <td>4.26%</td>
+              <td class="fw-bold text-success">4.26%</td>
+              <td>3 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1040"
+                  data-inst="Ceska Sporitelna"
+                  data-prod="Sovereign Treasury Bond 5Y"
+                  data-cat="Bond"
+                  data-tin="4.26"
+                  data-apr="4.26"
+                  data-term="3"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1041</td>
+              <td class="fw-bold">Komercni Banka</td>
+              <td>Logistics & Industrial REIT</td>
+              <td><span class="badge bg-warning text-dark">Real Estate</span></td>
+              <td>7.39%</td>
+              <td class="fw-bold text-success">7.04%</td>
+              <td>9 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1041"
+                  data-inst="Komercni Banka"
+                  data-prod="Logistics & Industrial REIT"
+                  data-cat="Real Estate"
+                  data-tin="7.39"
+                  data-apr="7.04"
+                  data-term="9"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1042</td>
+              <td class="fw-bold">Air Bank</td>
+              <td>Green Eco-Home Mortgage</td>
+              <td><span class="badge bg-primary">Mortgage</span></td>
+              <td>3.55%</td>
+              <td class="fw-bold text-success">3.74%</td>
+              <td>25 yrs</td>
+              <td>Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1042"
+                  data-inst="Air Bank"
+                  data-prod="Green Eco-Home Mortgage"
+                  data-cat="Mortgage"
+                  data-tin="3.55"
+                  data-apr="3.74"
+                  data-term="25"
+                  data-risk="Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1043</td>
+              <td class="fw-bold">iShares BlackRock</td>
+              <td>Euro Stoxx 50 Index Fund</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>7.04%</td>
+              <td class="fw-bold text-success">6.89%</td>
+              <td>11 yrs</td>
+              <td>Medium-High</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1043"
+                  data-inst="iShares BlackRock"
+                  data-prod="Euro Stoxx 50 Index Fund"
+                  data-cat="Index ETF"
+                  data-tin="7.04"
+                  data-apr="6.89"
+                  data-term="11"
+                  data-risk="Medium-High">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1044</td>
+              <td class="fw-bold">J&T Banka</td>
+              <td>Residential Rental Fund</td>
+              <td><span class="badge bg-warning text-dark">Real Estate</span></td>
+              <td>6.02%</td>
+              <td class="fw-bold text-success">5.77%</td>
+              <td>9 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1044"
+                  data-inst="J&T Banka"
+                  data-prod="Residential Rental Fund"
+                  data-cat="Real Estate"
+                  data-tin="6.02"
+                  data-apr="5.77"
+                  data-term="9"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1045</td>
+              <td class="fw-bold">Ceska Sporitelna</td>
+              <td>Fixed Mortgage 5Y</td>
+              <td><span class="badge bg-primary">Mortgage</span></td>
+              <td>3.99%</td>
+              <td class="fw-bold text-success">4.21%</td>
+              <td>28 yrs</td>
+              <td>Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1045"
+                  data-inst="Ceska Sporitelna"
+                  data-prod="Fixed Mortgage 5Y"
+                  data-cat="Mortgage"
+                  data-tin="3.99"
+                  data-apr="4.21"
+                  data-term="28"
+                  data-risk="Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1046</td>
+              <td class="fw-bold">Komercni Banka</td>
+              <td>FTSE All-World High Div</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>7.68%</td>
+              <td class="fw-bold text-success">7.56%</td>
+              <td>9 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1046"
+                  data-inst="Komercni Banka"
+                  data-prod="FTSE All-World High Div"
+                  data-cat="Index ETF"
+                  data-tin="7.68"
+                  data-apr="7.56"
+                  data-term="9"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1047</td>
+              <td class="fw-bold">Air Bank</td>
+              <td>Commercial Real Estate REIT</td>
+              <td><span class="badge bg-warning text-dark">Real Estate</span></td>
+              <td>6.96%</td>
+              <td class="fw-bold text-success">6.61%</td>
+              <td>8 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1047"
+                  data-inst="Air Bank"
+                  data-prod="Commercial Real Estate REIT"
+                  data-cat="Real Estate"
+                  data-tin="6.96"
+                  data-apr="6.61"
+                  data-term="8"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1048</td>
+              <td class="fw-bold">iShares BlackRock</td>
+              <td>Fixed Mortgage 3Y</td>
+              <td><span class="badge bg-primary">Mortgage</span></td>
+              <td>4.43%</td>
+              <td class="fw-bold text-success">4.66%</td>
+              <td>26 yrs</td>
+              <td>Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1048"
+                  data-inst="iShares BlackRock"
+                  data-prod="Fixed Mortgage 3Y"
+                  data-cat="Mortgage"
+                  data-tin="4.43"
+                  data-apr="4.66"
+                  data-term="26"
+                  data-risk="Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1049</td>
+              <td class="fw-bold">J&T Banka</td>
+              <td>MSCI World All-Cap ETF</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>8.16%</td>
+              <td class="fw-bold text-success">8.08%</td>
+              <td>17 yrs</td>
+              <td>Medium-High</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1049"
+                  data-inst="J&T Banka"
+                  data-prod="MSCI World All-Cap ETF"
+                  data-cat="Index ETF"
+                  data-tin="8.16"
+                  data-apr="8.08"
+                  data-term="17"
+                  data-risk="Medium-High">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1050</td>
+              <td class="fw-bold">Ceska Sporitelna</td>
+              <td>AAA Corporate Senior Bond</td>
+              <td><span class="badge bg-info text-dark">Bond</span></td>
+              <td>5.09%</td>
+              <td class="fw-bold text-success">4.99%</td>
+              <td>2 yrs</td>
+              <td>Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1050"
+                  data-inst="Ceska Sporitelna"
+                  data-prod="AAA Corporate Senior Bond"
+                  data-cat="Bond"
+                  data-tin="5.09"
+                  data-apr="4.99"
+                  data-term="2"
+                  data-risk="Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1051</td>
+              <td class="fw-bold">Komercni Banka</td>
+              <td>Notice Savings Account 3M</td>
+              <td><span class="badge bg-secondary">Savings</span></td>
+              <td>3.77%</td>
+              <td class="fw-bold text-success">3.77%</td>
+              <td>1 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1051"
+                  data-inst="Komercni Banka"
+                  data-prod="Notice Savings Account 3M"
+                  data-cat="Savings"
+                  data-tin="3.77"
+                  data-apr="3.77"
+                  data-term="1"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1052</td>
+              <td class="fw-bold">Air Bank</td>
+              <td>S&P 500 Core UCITS ETF</td>
+              <td><span class="badge bg-success">Index ETF</span></td>
+              <td>8.90%</td>
+              <td class="fw-bold text-success">8.83%</td>
+              <td>15 yrs</td>
+              <td>Medium-High</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1052"
+                  data-inst="Air Bank"
+                  data-prod="S&P 500 Core UCITS ETF"
+                  data-cat="Index ETF"
+                  data-tin="8.90"
+                  data-apr="8.83"
+                  data-term="15"
+                  data-risk="Medium-High">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1053</td>
+              <td class="fw-bold">iShares BlackRock</td>
+              <td>Inflation-Linked Gov Bond</td>
+              <td><span class="badge bg-info text-dark">Bond</span></td>
+              <td>4.53%</td>
+              <td class="fw-bold text-success">4.53%</td>
+              <td>7 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1053"
+                  data-inst="iShares BlackRock"
+                  data-prod="Inflation-Linked Gov Bond"
+                  data-cat="Bond"
+                  data-tin="4.53"
+                  data-apr="4.53"
+                  data-term="7"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1054</td>
+              <td class="fw-bold">J&T Banka</td>
+              <td>High-Yield Term Deposit 12M</td>
+              <td><span class="badge bg-secondary">Savings</span></td>
+              <td>4.46%</td>
+              <td class="fw-bold text-success">4.46%</td>
+              <td>3 yrs</td>
+              <td>Very Low</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1054"
+                  data-inst="J&T Banka"
+                  data-prod="High-Yield Term Deposit 12M"
+                  data-cat="Savings"
+                  data-tin="4.46"
+                  data-apr="4.46"
+                  data-term="3"
+                  data-risk="Very Low">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-semibold text-muted">ABC-1055</td>
+              <td class="fw-bold">Ceska Sporitelna</td>
+              <td>Investment Property Loan</td>
+              <td><span class="badge bg-primary">Mortgage</span></td>
+              <td>4.89%</td>
+              <td class="fw-bold text-success">5.16%</td>
+              <td>18 yrs</td>
+              <td>Medium</td>
+              <td>
+                <button type="button" class="btn btn-outline-dark btn-sm inspect-btn"
+                  data-code="ABC-1055"
+                  data-inst="Ceska Sporitelna"
+                  data-prod="Investment Property Loan"
+                  data-cat="Mortgage"
+                  data-tin="4.89"
+                  data-apr="5.16"
+                  data-term="18"
+                  data-risk="Medium">
+                  <i class="bi bi-eye me-1"></i>Inspect
+                </button>
+              </td>
+            </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal: Dynamic Instrument Mathematical Breakdown -->
+<div class="modal fade" id="instrumentModal" tabindex="-1" aria-labelledby="instrumentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-dark text-white">
+        <h5 class="modal-title" id="instrumentModalLabel"><i class="bi bi-graph-up-arrow text-success me-2"></i>Instrument Quantitative Sheet</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="badge bg-success" id="modalCat">Category</span>
+          <span class="text-muted small fw-bold" id="modalCode">ABC-1001</span>
+        </div>
+        <h4 class="fw-bold mb-1" id="modalProd">Product Name</h4>
+        <p class="text-muted small mb-3" id="modalInst">Institution</p>
+        <div class="row g-2 text-center mb-3">
+          <div class="col-4">
+            <div class="p-2 border rounded bg-light">
+              <div class="small text-muted">Nominal Rate</div>
+              <div class="fw-bold" id="modalTin">0.00%</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-2 border rounded bg-light">
+              <div class="small text-muted">Effective APR</div>
+              <div class="fw-bold text-success" id="modalApr">0.00%</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="p-2 border rounded bg-light">
+              <div class="small text-muted">Horizon</div>
+              <div class="fw-bold" id="modalTerm">10 yrs</div>
+            </div>
+          </div>
+        </div>
+        <div class="formula-box small" id="modalProjection">
+          $10,000 Compounded Over Horizon = $0.00
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        <a href="./form.html" class="btn btn-bc-green btn-sm">Include in My Plan</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="mt-5 pt-5 pb-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h5 class="text-white text-uppercase mb-3">Aurelia Broker Consulting</h5>
+        <p class="small">
+          Independent financial engineering and real estate brokerage. Inspired by modern European multi-bank advisory standards, combining actuarial precision with transparent wealth planning.
+        </p>
+        <div class="d-flex gap-2 mt-3">
+          <a href="./form.html" class="btn btn-outline-success btn-sm"><i class="bi bi-chat-dots me-1"></i>Free Consultation</a>
+          <a href="./datatable.html" class="btn btn-outline-light btn-sm"><i class="bi bi-search me-1"></i>Compare 55+ Products</a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h6 class="text-white text-uppercase mb-3">Navigation</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./table.html">Financial Models</a></li>
+          <li><a href="./datatable.html">Market Screener</a></li>
+          <li><a href="./form.html">Consultation Form</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h6 class="text-white text-uppercase mb-3">Insights & Research</h6>
+        <ul class="list-unstyled small d-grid gap-2">
+          <li><a href="./articles.html">Client Success Stories</a></li>
+          <li><a href="./detail.html">Mortgage vs. ETF Case Study</a></li>
+          <li><a href="./table.html#pillars">Annuity & NPV Formulas</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3">
+        <h6 class="text-white text-uppercase mb-3">Advisory Desk</h6>
+        <p class="small mb-1"><i class="bi bi-geo-alt text-success me-2"></i>Financial District Tower, Suite 402</p>
+        <p class="small mb-1"><i class="bi bi-envelope text-success me-2"></i>advisory@aureliabroker.com</p>
+        <p class="small mb-0"><i class="bi bi-clock text-success me-2"></i>Mon – Fri: 08:30 – 18:00</p>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center small">
+      <p class="mb-2 mb-sm-0">&copy; 2026 Aurelia Broker Consulting. Semester Web Development Project.</p>
+      <span class="badge bg-success bg-opacity-25 text-success border border-success">Finance &bull; Real Estate &bull; Quantitative Math</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap 5.3 Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- jQuery + DataTables 2 Bootstrap 5 -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.bootstrap5.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new DataTable('#marketScreenerTable', {
+      pageLength: 10,
+      lengthMenu: [10, 25, 50, 55],
+      order: [[5, 'desc']]
+    });
+
+    const modalEl = document.getElementById('instrumentModal');
+    const instModal = new bootstrap.Modal(modalEl);
+
+    document.querySelector('#marketScreenerTable tbody').addEventListener('click', function (e) {
+      const btn = e.target.closest('.inspect-btn');
+      if (!btn) return;
+      const apr = parseFloat(btn.dataset.apr);
+      const yrs = parseInt(btn.dataset.term, 10);
+      const fv = 10000 * Math.pow(1 + apr / 100, yrs);
+
+      document.getElementById('modalCode').textContent = btn.dataset.code;
+      document.getElementById('modalInst').textContent = btn.dataset.inst + ' • Risk: ' + btn.dataset.risk;
+      document.getElementById('modalProd').textContent = btn.dataset.prod;
+      document.getElementById('modalCat').textContent = btn.dataset.cat;
+      document.getElementById('modalTin').textContent = btn.dataset.tin + '%';
+      document.getElementById('modalApr').textContent = btn.dataset.apr + '%';
+      document.getElementById('modalTerm').textContent = yrs + ' yrs';
+      document.getElementById('modalProjection').textContent =
+        '10,000 USD × (1 + ' + (apr/100).toFixed(4) + ')^' + yrs + ' = $' +
+        fv.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+      instModal.show();
+    });
+  });
+</script>
+
+</body>
+</html>
